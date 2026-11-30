@@ -1,0 +1,27 @@
+modLoader = "javafml"
+loaderVersion = "[4,)"
+license = "MIT"
+
+[[mods]]
+modId = "norecipeadvancements"
+version = "1.0.0"
+displayName = "No Recipe Advancements"
+description = '''Server-side: skips the ~13k auto-generated recipe-unlock advancements that make every inventory change expensive (InventoryChangeTrigger).'''
+displayTest = "IGNORE_SERVER_VERSION"
+
+[[mixins]]
+config = "norecipeadvancements.mixins.json"
+
+[[dependencies.norecipeadvancements]]
+modId = "neoforge"
+type = "required"
+versionRange = "[21.1,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.norecipeadvancements]]
+modId = "minecraft"
+type = "required"
+versionRange = "[1.21.1,1.21.2)"
+ordering = "NONE"
+side = "BOTH"

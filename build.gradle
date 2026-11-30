@@ -1,0 +1,89 @@
+plugins {
+    id 'net.neoforged.moddev' version '2.0.140' apply false
+}
+
+def installedMods = providers.gradleProperty('installedMods')
+
+subprojects {
+    apply plugin: 'java'
+    apply plugin: 'net.neoforged.moddev'
+
+    group = 'dev.statech'
+    version = '1.0.0'
+
+    java {
+        toolchain.languageVersion = JavaLanguageVersion.of(21)
+    }
+
+    neoForge {
+        version = '21.1.268'
+    }
+
+    repositories {
+        exclusiveContent {
+            forRepository {
+                maven { url = 'https://cursemaven.com' }
+            }
+            filter { includeGroup 'curse.maven' }
+        }
+        exclusiveContent {
+            forRepository {
+                ivy {
+                    url = 'https://cdn.modrinth.com/data'
+                    patternLayout {
+                        artifact '[organisation]/versions/[revision]/[artifact].[ext]'
+                    }
+                    metadataSources { artifact() }
+                }
+            }
+            filter { includeGroup 'T9PomCSv' }
+        }
+    }
+
+    tasks.withType(JavaCompile).configureEach {
+        options.encoding = 'UTF-8'
+        options.compilerArgs.add('-proc:none')
+    }
+
+    tasks.withType(Jar).configureEach {
+        preserveFileTimestamps = false
+        reproducibleFileOrder = true
+        from(rootProject.file('LICENSE'))
+    }
+}
+
+def sableJar = 'sable-neoforge-1.21.1-2.0.6.jar'
+def sable = 'T9PomCSv:sable-neoforge-1.21.1-2.0.6:fg9dTRz9@jar'
+def modDependency = { Project mod, String filename, String coordinate ->
+    installedMods.isPresent()
+        ? mod.files(new File(installedMods.get(), filename))
+        : coordinate
+}
+def compileMod = { Project mod, String filename, String coordinate ->
+    mod.dependencies.add('compileOnly', modDependency(mod, filename, coordinate))
+}
+def compileBundledMod = { Project mod, String taskName, String filename, String coordinate, String bundledJar ->
+    def outerJar = mod.configurations.create("${taskName}Source") {
+        canBeConsumed = false
+    }
+    mod.dependencies.add(outerJar.name, modDependency(mod, filename, coordinate))
+    mod.configurations.compileOnly.extendsFrom(outerJar)
+
+    def entry = "META-INF/jarjar/$bundledJar"
+    def extracted = mod.layout.buildDirectory.dir('compile-dependencies')
+    def extract = mod.tasks.register(taskName, Sync) {
+        from(outerJar.elements.map { files -> mod.zipTree(files.iterator().next().asFile) })
+        include entry
+        into extracted
+    }
+    mod.dependencies.add('compileOnly', mod.files(extracted.map { it.file(entry) }).builtBy(extract))
+}
+
+['deepseaswakefix', 'sableinventoryfix'].each { name ->
+    compileMod(project(":$name"), sableJar, sable)
+}
+compileBundledMod(project(':stockkeeperfix'), 'extractPonder', 'create-1.21.1-6.0.10.jar',
+    'curse.maven:create-328085:7963363', 'ponder-neoforge-1.0.82+mc1.21.1.jar')
+compileBundledMod(project(':voidportalsablefix'), 'extractSableCompanion', sableJar,
+    sable, 'sable-companion-common-1.21.1-1.6.0.jar')
+compileMod(project(':voidportalsablefix'), 'javd-neo-9.0.0+mc1.21.1.jar', 'curse.maven:javd-370890:5711894')

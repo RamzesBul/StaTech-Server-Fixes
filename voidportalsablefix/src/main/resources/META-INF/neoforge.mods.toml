@@ -1,0 +1,37 @@
+modLoader = "javafml"
+loaderVersion = "[4,)"
+license = "MIT"
+
+[[mods]]
+modId = "voidportalsablefix"
+version = "1.0.0"
+displayName = "Void Portal Sable Fix"
+description = '''
+Server-side fix: the Just Another Void Dimension portal placed on a Sable sub-level (ship) no longer sends
+players to the plot grid at ~20,000,000 blocks. Only needed on the server.
+'''
+displayTest = "IGNORE_SERVER_VERSION"
+
+[[mixins]]
+config = "voidportalsablefix.mixins.json"
+
+[[dependencies.voidportalsablefix]]
+modId = "neoforge"
+type = "required"
+versionRange = "[21.1,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.voidportalsablefix]]
+modId = "javd"
+type = "required"
+versionRange = "[9.0,)"
+ordering = "AFTER"
+side = "BOTH"
+
+[[dependencies.voidportalsablefix]]
+modId = "sable"
+type = "required"
+versionRange = "[2.0,)"
+ordering = "AFTER"
+side = "BOTH"

@@ -1,0 +1,8 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "dev.statech.sableinventoryfix.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": ["SubLevelAssemblyHelperMixin", "InventoryClearHelperMixin"],
+  "injectors": { "defaultRequire": 1 }
+}

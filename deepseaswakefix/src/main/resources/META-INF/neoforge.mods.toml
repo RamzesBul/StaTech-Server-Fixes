@@ -1,0 +1,37 @@
+modLoader = "javafml"
+loaderVersion = "[4,)"
+license = "MIT"
+
+[[mods]]
+modId = "deepseaswakefix"
+version = "1.0.0"
+displayName = "Deep Seas Wake Crash Fix"
+description = '''
+Server-side fix: disassembling a ship no longer crashes the server with "Body has been removed"
+from Create: Deep Seas PhysicsWakeSystem. Only needed on the server.
+'''
+displayTest = "IGNORE_SERVER_VERSION"
+
+[[mixins]]
+config = "deepseaswakefix.mixins.json"
+
+[[dependencies.deepseaswakefix]]
+modId = "neoforge"
+type = "required"
+versionRange = "[21.1,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.deepseaswakefix]]
+modId = "create_submarine"
+type = "required"
+versionRange = "[3.4,)"
+ordering = "AFTER"
+side = "BOTH"
+
+[[dependencies.deepseaswakefix]]
+modId = "sable"
+type = "required"
+versionRange = "[2.0,)"
+ordering = "AFTER"
+side = "BOTH"

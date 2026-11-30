@@ -1,0 +1,8 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "dev.statech.stockkeeperfix.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": ["StockKeeperRequestMenuMixin"],
+  "injectors": { "defaultRequire": 1 }
+}

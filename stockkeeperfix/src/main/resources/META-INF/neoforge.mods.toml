@@ -1,0 +1,32 @@
+modLoader = "javafml"
+loaderVersion = "[4,)"
+license = "MIT"
+
+[[mods]]
+modId = "stockkeeperfix"
+version = "1.0.0"
+displayName = "Stock Keeper Desync Fix"
+description = '''
+Server-side fix for Create 6.0.x stock keeper request window: server and client build different menus,
+which kicks players with "Index 36 out of bounds for length 36" when hotbar slot 9 changes.
+Only needed on the server.
+'''
+# server-only: clients without this mod are not marked incompatible
+displayTest = "IGNORE_SERVER_VERSION"
+
+[[mixins]]
+config = "stockkeeperfix.mixins.json"
+
+[[dependencies.stockkeeperfix]]
+modId = "neoforge"
+type = "required"
+versionRange = "[21.1,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.stockkeeperfix]]
+modId = "create"
+type = "required"
+versionRange = "[6.0,)"
+ordering = "AFTER"
+side = "BOTH"
