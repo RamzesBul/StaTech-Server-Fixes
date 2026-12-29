@@ -5,7 +5,7 @@ Five dedicated-server fixes for Minecraft 1.21.1 and NeoForge.
 | Mod | Behavior | Runtime dependency |
 | --- | --- | --- |
 | Deep Seas Wake Crash Fix | Skips removed physics bodies and handles failures when waking them. | Create Deep Seas and Sable |
-| No Recipe Advancements | Skips recipe-unlock advancements to reduce inventory change overhead. | Minecraft 1.21.1 |
+| No Recipe Advancements | 1.0.1 skips recipes/ paths and hidden children of minecraft:recipes/root with only recipe rewards. | Minecraft 1.21.1 |
 | Sable Assembly Inventory Fix | Preserves inventory contents during ship assembly and disassembly. | Sable and Sable Fix Mod |
 | Stock Keeper Desync Fix | Keeps the Create Stock Keeper request menu synchronized with the client. | Create |
 | Void Portal Sable Fix | Corrects teleport coordinates for void portals on Sable ships. | Just Another Void Dimension and Sable |

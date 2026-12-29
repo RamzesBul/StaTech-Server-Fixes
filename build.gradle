@@ -9,7 +9,7 @@ subprojects {
     apply plugin: 'net.neoforged.moddev'
 
     group = 'dev.statech'
-    version = '1.0.0'
+    version = name == 'norecipeadvancements' ? '1.0.1' : '1.0.0'
 
     java {
         toolchain.languageVersion = JavaLanguageVersion.of(21)

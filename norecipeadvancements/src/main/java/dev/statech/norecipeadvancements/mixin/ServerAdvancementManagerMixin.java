@@ -31,14 +31,18 @@ public class ServerAdvancementManagerMixin {
 
         Map<ResourceLocation, Object> retained = new HashMap<>(advancements.size());
         int skipped = 0;
+        int additional = 0;
         for (var entry : advancements.entrySet()) {
             if (entry.getKey().getPath().startsWith("recipes/")) {
                 skipped++;
+            } else if (NoRecipeAdvancements.isHiddenRecipeUnlock(entry.getValue())) {
+                additional++;
             } else {
                 retained.put(entry.getKey(), entry.getValue());
             }
         }
-        norecipeadvancements$LOG.info("Skipped {} recipe advancements, kept {}", skipped, retained.size());
+        norecipeadvancements$LOG.info("Skipped {} standard and {} additional recipe advancements, kept {}",
+                skipped, additional, retained.size());
         return retained;
     }
 }
